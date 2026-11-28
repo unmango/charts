@@ -22,6 +22,15 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mynix = {
+      url = "github:unstoppablemango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.gomod2nix.follows = "mangopkgs/gomod2nix";
+      inputs.systems.follows = "systems";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
   };
 
   outputs =
@@ -32,10 +41,16 @@
       imports = with inputs; [
         systems.flakeModule
         treefmt-nix.flakeModule
+        mynix.flakeModules.ci
       ];
 
       perSystem =
-        { pkgs, system, ... }:
+        {
+          config,
+          pkgs,
+          system,
+          ...
+        }:
         {
           _module.args.pkgs = import inputs.nixpkgs {
             inherit system;
@@ -47,6 +62,18 @@
           # The generated half of charts/gha-runner-scale-set, which `make chart-gha-runner-scale-set` copies
           # into the worktree and CI checks for drift.
           packages.gha-runner-scale-set = pkgs.callPackage ./charts/gha-runner-scale-set/package.nix { };
+
+          # The flake source holds only tracked files, so an uncommitted new template fails too.
+          checks.gha-runner-scale-set = pkgs.runCommand "gha-runner-scale-set-drift" { } ''
+            diff -r ${config.packages.gha-runner-scale-set}/templates ${./charts/gha-runner-scale-set/templates}
+            diff ${config.packages.gha-runner-scale-set}/values.yaml ${./charts/gha-runner-scale-set/values.yaml}
+            touch $out
+          '';
+
+          ci.fixup = {
+            steps = [ "make chart-gha-runner-scale-set" ];
+            runtimeInputs = [ pkgs.gnumake ];
+          };
 
           devShells.default = pkgs.mkShellNoCC {
             packages = with pkgs; [

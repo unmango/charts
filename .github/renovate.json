@@ -3,6 +3,7 @@
   "extends": [
     "customManagers:helmChartYamlAppVersions",
     "github>UnstoppableMango/renovate-config",
+    "github>UnstoppableMango/renovate-config:nix",
     "github>UnstoppableMango/renovate-config:release-please",
     "github>UnstoppableMango/renovate-config:nix-comments"
   ],

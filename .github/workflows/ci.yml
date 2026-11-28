@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -28,6 +30,18 @@ env:
 
 jobs:
   nix:
+    uses: unmango/ci/.github/workflows/nix-ci.yml@30ae545a17dc3cd88663c8d0aa92ae374b62779c
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: write
+      statuses: read
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+  # Superseded by nix; removed once Hercules is green on main (#149).
+  flake-check:
+    if: github.event_name == 'pull_request'
     runs-on: thecluster
     # The runner image ships nix, so nothing installs it here. Its
     # /etc/nix/nix.conf carries the settings every job wants, and nix merges
@@ -35,14 +49,12 @@ jobs:
     # deployment belongs.
     #
     # Only extra-* settings, because a plain assignment replaces the image's
-    # value rather than adding to it. pipe-operators is already in the image;
-    # naming it again costs nothing and keeps the job working on a runner whose
-    # image does not.
+    # value rather than adding to it.
     env:
       NIX_CONFIG: |
         extra-trusted-public-keys = ncps.thecluster.lan:D8fcKW2/D+zjKOABa3bDjEe8x+EPZpXnBDm+XwtNrhI=
         extra-substituters = https://ncps.thecluster.lan
-        extra-experimental-features = nix-command flakes pipe-operators
+        extra-experimental-features = nix-command flakes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -155,3 +167,13 @@ jobs:
       # target-branch in .ct.yaml.
       - if: steps.changed.outputs.charts == 'true'
         run: ct install --config .ct.yaml --excluded-charts "$EXCLUDED_CHARTS" --github-groups
+
+  required:
+    needs: [nix, lint, test]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
