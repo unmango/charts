@@ -195,10 +195,10 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "mangopkgs": "mangopkgs",
+        "mynix": "mynix",
         "nixpkgs": "nixpkgs",
         "systems": "systems",
-        "treefmt-nix": "treefmt-nix",
-        "mynix": "mynix"
+        "treefmt-nix": "treefmt-nix"
       }
     },
     "systems": {

@@ -80,7 +80,7 @@ Renovate updates under `charts/` commit as `fix(deps): ...` so they trigger a pa
   It is excluded from `ct install` and has an explicit `lint-gluetun` target for the same reasons as `actions-runner`.
 - `deluge` and `qbittorrent` install in `ct` with `gluetun.enabled: false`, since the sidecar needs real VPN credentials to become Ready.
 - `gha-runner-scale-set`'s `templates/` and `values.yaml` are generated: `make chart-gha-runner-scale-set` fetches the tag in `charts/gha-runner-scale-set/upstream.nix` and applies `charts/gha-runner-scale-set/patches/*.patch`.
-  Edit the patches, never the generated files; CI regenerates and fails on drift.
+  Edit the patches, never the generated files; `checks.gha-runner-scale-set` fails on drift.
   `Chart.yaml` is hand-written and deliberately not generated, because release-please rewrites its `version` and a regeneration would revert it.
   To change a patch, unpack the upstream chart, edit, `diff -ruN` against a pristine copy, and rewrite the patch file.
 - `deemix` and `filebrowser` declare `oauth2-proxy` as an optional dependency gated on `oauth2-proxy.enabled`.
@@ -118,7 +118,7 @@ CI (`.github/workflows/ci.yml`) discovers charts automatically through `ct`.
 - `.ct.yaml` sets `check-version-increment: false` because release-please, not the chart PR, bumps `version`.
 - `.ct.yaml` sets `helm-extra-args: --timeout 10m`, which `ct install` passes to `helm install`, `test`, and `uninstall` in both CI and `make test`; Helm's 5m default is short enough that a slow image pull on the runner fails charts with long startup probes.
 - `ct lint` requires full git history to diff against `main`; workflows use `fetch-depth: 0`.
-- CI runs on the self-hosted `thecluster` runner, not a GitHub-hosted one.
+- `lint` runs on the self-hosted `thecluster` runner; `test` needs privileged containers, so it runs on `ubuntu-latest`.
 - The `test` job installs each changed chart except `actions-runner`, `gha-runner-scale-set`, `gluetun` and `hercules-ci-agent`.
   A `ct list-changed` step gates kind creation, the Gateway API CRDs and `ct install`, so a PR that touches no installable chart never creates a cluster and the job still reports success.
   `filebrowser` provisions a PVC and relies on the kind cluster's default `standard` StorageClass; leaving `persistence.storageClassName` empty omits the field so the cluster default applies.

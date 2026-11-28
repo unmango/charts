@@ -14,15 +14,15 @@ jobs:
     runs-on: thecluster
     permissions:
       contents: read
-    # Same arrangement as ci.yml's nix job: the runner image ships nix, and
-    # anything specific to this deployment arrives as NIX_CONFIG, which nix
-    # merges on top of the image's /etc/nix/nix.conf. Only extra-* settings, so
-    # the image's values are added to rather than replaced.
+    # The runner image ships nix, and anything specific to this deployment
+    # arrives as NIX_CONFIG, which nix merges on top of the image's
+    # /etc/nix/nix.conf. Only extra-* settings, so the image's values are added
+    # to rather than replaced.
     env:
       NIX_CONFIG: |
         extra-trusted-public-keys = ncps.thecluster.lan:D8fcKW2/D+zjKOABa3bDjEe8x+EPZpXnBDm+XwtNrhI=
         extra-substituters = https://ncps.thecluster.lan
-        extra-experimental-features = nix-command flakes pipe-operators
+        extra-experimental-features = nix-command flakes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
