@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/unmango/charts/compare/unifi-0.1.2...unifi-0.1.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/library/mongo docker tag to v8.0.38 ([#151](https://github.com/unmango/charts/issues/151)) ([c8a92cd](https://github.com/unmango/charts/commit/c8a92cd7d4f031f0a328424fbed31dd01eabb48d))
+
 ## [0.1.2](https://github.com/unmango/charts/compare/unifi-0.1.1...unifi-0.1.2) (2026-10-27)
 
 
