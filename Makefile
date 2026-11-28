@@ -4,11 +4,6 @@ export KUBECONFIG := ${CURDIR}/.kube/config
 # search, which would stop them matching the lint-% pattern rule below.
 .PHONY: lint lint-actions-runner lint-gluetun lint-hercules-ci-agent test install changed update check build format fmt kind package push gateway-api chart-gha-runner-scale-set
 
-# charts/gha-runner-scale-set/package.nix uses `|>`, which is still an
-# experimental Nix feature. CI enables it through install-nix-action; this is
-# what keeps a local `make` working without touching nix.conf.
-NIX_FLAGS ?= --extra-experimental-features pipe-operators
-
 # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
 GATEWAY_API_VERSION := 1.7.0
 
@@ -66,7 +61,7 @@ install: .ct.yaml gateway-api
 # CI fails when the committed tree and a fresh build disagree.
 chart-gha-runner-scale-set:
 	rm -rf charts/gha-runner-scale-set/templates charts/gha-runner-scale-set/values.yaml
-	nix $(NIX_FLAGS) build .#gha-runner-scale-set --out-link .gha-runner-scale-set-result
+	nix build .#gha-runner-scale-set --out-link .gha-runner-scale-set-result
 	cp -rL .gha-runner-scale-set-result/. charts/gha-runner-scale-set/
 	chmod -R u+w charts/gha-runner-scale-set/templates charts/gha-runner-scale-set/values.yaml
 	rm -f .gha-runner-scale-set-result
@@ -75,16 +70,16 @@ changed: .ct.yaml
 	ct list-changed --config $<
 
 update:
-	nix $(NIX_FLAGS) flake update
+	nix flake update
 
 check:
-	nix $(NIX_FLAGS) flake check
+	nix flake check
 
 build:
-	nix $(NIX_FLAGS) build
+	nix build
 
 format fmt:
-	nix $(NIX_FLAGS) fmt
+	nix fmt
 
 kind: .kube/config
 

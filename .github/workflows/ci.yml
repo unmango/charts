@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -28,6 +30,17 @@ env:
 
 jobs:
   nix:
+    uses: unmango/ci/.github/workflows/nix-ci.yml@30ae545a17dc3cd88663c8d0aa92ae374b62779c
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: write
+      statuses: read
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+  # Superseded by nix; removed once Hercules is green on main (#149).
+  flake-check:
     runs-on: thecluster
     # The runner image ships nix, so nothing installs it here. Its
     # /etc/nix/nix.conf carries the settings every job wants, and nix merges
@@ -155,3 +168,13 @@ jobs:
       # target-branch in .ct.yaml.
       - if: steps.changed.outputs.charts == 'true'
         run: ct install --config .ct.yaml --excluded-charts "$EXCLUDED_CHARTS" --github-groups
+
+  required:
+    needs: [nix, lint, test]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
