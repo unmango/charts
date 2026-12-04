@@ -39,52 +39,6 @@ jobs:
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
-  # Superseded by nix; removed once Hercules is green on main (#149).
-  flake-check:
-    if: github.event_name == 'pull_request'
-    runs-on: thecluster
-    # The runner image ships nix, so nothing installs it here. Its
-    # /etc/nix/nix.conf carries the settings every job wants, and nix merges
-    # NIX_CONFIG on top of that file, which is where anything specific to this
-    # deployment belongs.
-    #
-    # Only extra-* settings, because a plain assignment replaces the image's
-    # value rather than adding to it.
-    env:
-      NIX_CONFIG: |
-        extra-trusted-public-keys = ncps.thecluster.lan:D8fcKW2/D+zjKOABa3bDjEe8x+EPZpXnBDm+XwtNrhI=
-        extra-substituters = https://ncps.thecluster.lan
-        extra-experimental-features = nix-command flakes
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      # cachix-action installs cachix with `nix-env -i`, which lands in
-      # ~/.nix-profile/bin, and then looks the binary up on PATH. Adding that
-      # directory used to be install-nix-action's doing; without this the step
-      # installs cachix and fails with `not found: cachix`.
-      - name: Put the nix profile on PATH
-        run: echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
-
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        with:
-          name: unstoppablemango
-
-      - run: nix flake check
-
-      # charts/gha-runner-scale-set's templates and values.yaml are generated from the pinned
-      # upstream chart and the patches beside them, and committed so that ct,
-      # chart-releaser and helm all work against the worktree. Regenerating
-      # here is what keeps the two from drifting apart.
-      - name: Check charts/gha-runner-scale-set is up to date
-        run: |
-          make chart-gha-runner-scale-set
-          git diff --exit-code -- charts/gha-runner-scale-set
-          # git diff says nothing about a file that has never been added, so a
-          # regeneration that produces a new template would otherwise pass.
-          test -z "$(git ls-files --others --exclude-standard -- charts/gha-runner-scale-set)"
-
   lint:
     runs-on: thecluster
     steps:
