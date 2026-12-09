@@ -18,6 +18,7 @@
   ],
   "packages": {
     "charts/actions-runner": { "release-type": "helm", "component": "actions-runner" },
+    "charts/backstage": { "release-type": "helm", "component": "backstage" },
     "charts/deemix": { "release-type": "helm", "component": "deemix" },
     "charts/deluge": { "release-type": "helm", "component": "deluge" },
     "charts/filebrowser": { "release-type": "helm", "component": "filebrowser" },

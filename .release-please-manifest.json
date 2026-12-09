@@ -1,5 +1,6 @@
 {
   "charts/actions-runner": "0.1.1",
+  "charts/backstage": "0.1.0",
   "charts/deemix": "0.4.3",
   "charts/deluge": "0.1.0",
   "charts/filebrowser": "0.3.3",

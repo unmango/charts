@@ -1,0 +1,47 @@
+image:
+  registry: ghcr.io
+  repository: unmango/backstage
+  tag: ''
+  digest: ''
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+# Merged over the image's app-config.yaml and app-config.production.yaml.
+appConfig: {}
+
+# Secrets the app config reads, such as POSTGRES_* and KEYCLOAK_CLIENT_SECRET.
+env: []
+envFrom: []
+
+serviceAccount:
+  create: true
+  name: ''
+
+service:
+  type: ClusterIP
+  port: 7007
+
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs: []
+  hostnames: []
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+  fsGroup: 65534
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

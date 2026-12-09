@@ -1,0 +1,18 @@
+apiVersion: v2
+name: backstage
+description: Helm chart for the THECLUSTER Backstage developer portal
+type: application
+version: 0.1.0
+# renovate: image=ghcr.io/unmango/backstage
+appVersion: 0.1.0
+sources:
+  - https://github.com/unmango/backstage
+  - https://github.com/unmango/charts/tree/main/charts/backstage
+kubeVersion: '>= 1.25'
+maintainers:
+  - name: UnstoppableMango
+    url: https://github.com/UnstoppableMango
+dependencies:
+  - name: common
+    repository: oci://registry-1.docker.io/bitnamicharts
+    version: 2.41.0

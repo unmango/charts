@@ -5,7 +5,7 @@ This file provides guidance to coding agents when working with code in this repo
 ## What this is
 
 A Helm chart repository published to GitHub Pages (`gh-pages` branch, `index.yaml`) by `chart-releaser`.
-Eleven charts live under `charts/`: `actions-runner`, `deemix`, `deluge`, `filebrowser`, `gha-runner-scale-set`, `gluetun`, `hercules-ci-agent`, `knot`, `mage-server`, `qbittorrent`, and `unifi`.
+Twelve charts live under `charts/`: `actions-runner`, `backstage`, `deemix`, `deluge`, `filebrowser`, `gha-runner-scale-set`, `gluetun`, `hercules-ci-agent`, `knot`, `mage-server`, `qbittorrent`, and `unifi`.
 
 ## Tooling
 
@@ -15,7 +15,7 @@ Do not install them separately.
 Because of the zsh/Prezto autoload issue, prefix make with `command`:
 
 ```sh
-command make lint         # helm lint + ct lint, all eleven charts
+command make lint         # helm lint + ct lint, all twelve charts
 command make lint-deemix
 command make test         # kind cluster + Gateway API CRDs, then ct install
 command make kind         # just create the .kube/config kind cluster
@@ -26,8 +26,8 @@ command make fmt          # treefmt (nixfmt, mdformat, actionlint, gofmt)
 command make package      # cr package into .cr-release-packages/
 ```
 
-`test` runs `install`, which depends on `gateway-api` and passes `--excluded-charts actions-runner,gha-runner-scale-set,gluetun,hercules-ci-agent`, so it is not a plain `ct install --all`.
-`ci.yml`'s `test` job excludes the same four through its `EXCLUDED_CHARTS` env var, but drops `--all`, so CI installs only the charts a PR changed while `make test` still installs all of them.
+`test` runs `install`, which depends on `gateway-api` and passes `--excluded-charts actions-runner,backstage,gha-runner-scale-set,gluetun,hercules-ci-agent`, so it is not a plain `ct install --all`.
+`ci.yml`'s `test` job excludes the same five through its `EXCLUDED_CHARTS` env var, but drops `--all`, so CI installs only the charts a PR changed while `make test` still installs all of them.
 
 Hercules CI builds the flake's checks and packages through `mynix.flakeModules.ci`, and the `required` job in `ci.yml` waits for it through `unmango/ci`'s `nix-ci.yml`, alongside the `lint` and `test` jobs.
 Hercules ignores a flake's `nixConfig` and enables no experimental feature, so flake code must not use `|>`.
@@ -55,14 +55,14 @@ Both run in `.github/workflows/release.yml` on every push to `main`: `chart-rele
 release-please does not create tags or GitHub releases (`skip-github-release`); chart-releaser creates them as `<chart>-<version>`, and release-please reads those tags to find the last release, which is why it runs second.
 The `release` job also pushes every package in `.cr-release-packages/` to `oci://ghcr.io/unmango/charts`, which is why it needs `packages: write`.
 Each chart becomes the repository `ghcr.io/unmango/charts/<chart>`, tagged with its chart `version`.
-chart-releaser packages all eleven charts on every run, so the push step skips a chart whose `version` tag is already in that repository, mirroring `skip-existing` in `.cr.yaml`.
+chart-releaser packages all twelve charts on every run, so the push step skips a chart whose `version` tag is already in that repository, mirroring `skip-existing` in `.cr.yaml`.
 `make push` does the same by hand against `REGISTRY` (default `ghcr.io/unmango/charts`) after a `helm registry login`, without the skip check.
 `appVersion` tracks the upstream image and is bumped by Renovate via the `# renovate: image=...` comments.
 Renovate updates under `charts/` commit as `fix(deps): ...` so they trigger a patch release.
 
 ## Chart conventions
 
-- `deemix`, `deluge`, `filebrowser`, `hercules-ci-agent`, `knot`, `mage-server`, `qbittorrent`, and `unifi` depend on `common` from `oci://registry-1.docker.io/bitnamicharts` for `common.images.image`, and wrap it in local `image` / `init.image` / `auth.image` / `mongodb.image` helpers so templates never call it directly.
+- `backstage`, `deemix`, `deluge`, `filebrowser`, `hercules-ci-agent`, `knot`, `mage-server`, `qbittorrent`, and `unifi` depend on `common` from `oci://registry-1.docker.io/bitnamicharts` for `common.images.image`, and wrap it in local `image` / `init.image` / `auth.image` / `mongodb.image` helpers so templates never call it directly.
   Renovate bumps the pin; a signature change upstream lands in those wrappers and nowhere else.
   Each also defines its `labels` and `selectorLabels`, which are still duplicated.
   `actions-runner` takes neither: template names are global to a release, so a library defining unprefixed names would silently override the consumer's.
@@ -100,6 +100,8 @@ Renovate updates under `charts/` commit as `fix(deps): ...` so they trigger a pa
   Its `config` value is a raw TOML string for that reason, and the environment overrides it.
   `podSecurityContext` sets `fsGroupChangePolicy: OnRootMismatch` because a recursive fsGroup pass adds group read to the SSH host key the knot wrote, and the knot refuses a group-readable host key on its next start.
   The master key Secret carries `helm.sh/resource-policy: keep`, and is generated and reused through `lookup` like `unifi`'s passwords.
+- `backstage` cannot reach Ready in kind, since it needs Postgres and Keycloak, so `ct install` excludes it.
+  It mounts `appConfig` as one more `--config` file over the image's own production config.
 - `mage-server` speaks raw TCP, so it has no Ingress or HTTPRoute; its `server.*` values become `XMAGE_*` environment variables consumed by the image entrypoint.
 - `filebrowser` ships `configmap/*` files (`settings.json`, `setup.sh`) rendered through `tpl` into a ConfigMap, and runs `setup.sh` in an init container to chown volumes and seed the filebrowser DB.
   Edits to `configmap/setup.sh` change runtime behavior, not just packaging.
@@ -119,7 +121,7 @@ CI (`.github/workflows/ci.yml`) discovers charts automatically through `ct`.
 - `.ct.yaml` sets `helm-extra-args: --timeout 10m`, which `ct install` passes to `helm install`, `test`, and `uninstall` in both CI and `make test`; Helm's 5m default is short enough that a slow image pull on the runner fails charts with long startup probes.
 - `ct lint` requires full git history to diff against `main`; workflows use `fetch-depth: 0`.
 - `lint` runs on the self-hosted `thecluster` runner; `test` needs privileged containers, so it runs on `ubuntu-latest`.
-- The `test` job installs each changed chart except `actions-runner`, `gha-runner-scale-set`, `gluetun` and `hercules-ci-agent`.
+- The `test` job installs each changed chart except `actions-runner`, `backstage`, `gha-runner-scale-set`, `gluetun` and `hercules-ci-agent`.
   A `ct list-changed` step gates kind creation, the Gateway API CRDs and `ct install`, so a PR that touches no installable chart never creates a cluster and the job still reports success.
   `filebrowser` provisions a PVC and relies on the kind cluster's default `standard` StorageClass; leaving `persistence.storageClassName` empty omits the field so the cluster default applies.
 - `.github/workflows/pr-title.yml` fails a PR whose title is not a Conventional Commit.
