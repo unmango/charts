@@ -123,6 +123,7 @@ index.yaml:
 # The chart name can't be derived from the package name, since both may contain
 # hyphens. Each package names its chart explicitly instead.
 .cr-release-packages/actions-runner-$(ACTIONS_RUNNER_VERSION).tgz: CHART := actions-runner
+.cr-release-packages/backstage-$(BACKSTAGE_VERSION).tgz: CHART := backstage
 .cr-release-packages/deemix-$(DEEMIX_VERSION).tgz: CHART := deemix
 .cr-release-packages/deluge-$(DELUGE_VERSION).tgz: CHART := deluge
 .cr-release-packages/filebrowser-$(FILEBROWSER_VERSION).tgz: CHART := filebrowser
