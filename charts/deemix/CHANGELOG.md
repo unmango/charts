@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/unmango/charts/compare/deemix-0.4.3...deemix-0.4.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#150](https://github.com/unmango/charts/issues/150)) ([217d441](https://github.com/unmango/charts/commit/217d44186c3c86c359601409cf5101d432d78fab))
+
 ## [0.4.3](https://github.com/unmango/charts/compare/deemix-0.4.2...deemix-0.4.3) (2026-11-28)
 
 

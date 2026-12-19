@@ -2,7 +2,7 @@ apiVersion: v2
 name: deluge
 description: Helm chart for installing Deluge behind a gluetun VPN sidecar
 type: application
-version: 0.1.0
+version: 0.1.1
 # renovate: image=lscr.io/linuxserver/deluge
 appVersion: 2.2.0-ls371
 sources:

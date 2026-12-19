@@ -1,8 +1,9 @@
 apiVersion: v2
 name: knot
-description: Helm chart for installing a Tangled knot, the git server of the Tangled code collaboration platform
+description: Helm chart for installing a Tangled knot, the git server of the
+  Tangled code collaboration platform
 type: application
-version: 0.1.0
+version: 0.1.1
 # renovate: image=ghcr.io/unmango/knot
 appVersion: 2.0.0-unstable-20260918
 sources:

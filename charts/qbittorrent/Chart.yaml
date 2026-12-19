@@ -2,7 +2,7 @@ apiVersion: v2
 name: qbittorrent
 description: Helm chart for installing qBittorrent behind a gluetun VPN sidecar
 type: application
-version: 0.1.0
+version: 0.1.1
 # renovate: image=lscr.io/linuxserver/qbittorrent
 appVersion: 5.1.4-r2-ls448
 sources:

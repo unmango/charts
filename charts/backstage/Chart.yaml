@@ -2,7 +2,7 @@ apiVersion: v2
 name: backstage
 description: Helm chart for the THECLUSTER Backstage developer portal
 type: application
-version: 0.1.1
+version: 0.1.2
 # renovate: image=ghcr.io/unmango/backstage
 appVersion: 0.1.0
 sources:
