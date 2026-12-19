@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/unmango/charts/compare/unifi-0.1.3...unifi-0.1.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#150](https://github.com/unmango/charts/issues/150)) ([217d441](https://github.com/unmango/charts/commit/217d44186c3c86c359601409cf5101d432d78fab))
+
 ## [0.1.3](https://github.com/unmango/charts/compare/unifi-0.1.2...unifi-0.1.3) (2026-11-28)
 
 
