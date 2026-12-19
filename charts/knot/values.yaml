@@ -143,6 +143,9 @@ readinessProbe:
   periodSeconds: 10
   timeoutSeconds: 5
 
+# Extra labels on the pod, beside the chart's own labels.
+podLabels: {}
+
 # OnRootMismatch keeps the kubelet from adding group read to files the knot
 # wrote on an earlier start. The knot refuses an SSH host key that is group or
 # other readable.

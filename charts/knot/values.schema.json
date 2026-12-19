@@ -358,6 +358,12 @@
 		"readinessProbe": {
 			"type": "object"
 		},
+		"podLabels": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string"
+			}
+		},
 		"podSecurityContext": {
 			"type": "object"
 		},
