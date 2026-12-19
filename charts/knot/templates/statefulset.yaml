@@ -18,7 +18,8 @@ spec:
   template:
     metadata:
       labels:
-        {{- include "labels" . | nindent 8 }}
+        {{- /* The chart's labels win, so podLabels cannot detach the pod from its StatefulSet. */}}
+        {{- toYaml (merge (include "labels" . | fromYaml) (.Values.podLabels | default dict)) | nindent 8 }}
       annotations:
         {{- with .Values.config }}
         checksum/config: {{ sha256sum . }}
