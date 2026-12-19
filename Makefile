@@ -4,11 +4,6 @@ export KUBECONFIG := ${CURDIR}/.kube/config
 # search, which would stop them matching the lint-% pattern rule below.
 .PHONY: lint lint-actions-runner lint-gluetun lint-hercules-ci-agent test install changed update check build format fmt kind package push gateway-api chart-gha-runner-scale-set
 
-# charts/gha-runner-scale-set/package.nix uses `|>`, which is still an
-# experimental Nix feature. CI enables it through install-nix-action; this is
-# what keeps a local `make` working without touching nix.conf.
-NIX_FLAGS ?= --extra-experimental-features pipe-operators
-
 # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
 GATEWAY_API_VERSION := 1.7.0
 
@@ -16,6 +11,7 @@ GATEWAY_API_VERSION := 1.7.0
 REGISTRY ?= ghcr.io/unmango/charts
 
 ACTIONS_RUNNER_VERSION := $(shell awk '/^version:/{print $$2}' charts/actions-runner/Chart.yaml)
+BACKSTAGE_VERSION := $(shell awk '/^version:/{print $$2}' charts/backstage/Chart.yaml)
 DEEMIX_VERSION := $(shell awk '/^version:/{print $$2}' charts/deemix/Chart.yaml)
 DELUGE_VERSION := $(shell awk '/^version:/{print $$2}' charts/deluge/Chart.yaml)
 FILEBROWSER_VERSION := $(shell awk '/^version:/{print $$2}' charts/filebrowser/Chart.yaml)
@@ -27,7 +23,7 @@ MAGE_SERVER_VERSION := $(shell awk '/^version:/{print $$2}' charts/mage-server/C
 QBITTORRENT_VERSION := $(shell awk '/^version:/{print $$2}' charts/qbittorrent/Chart.yaml)
 UNIFI_VERSION := $(shell awk '/^version:/{print $$2}' charts/unifi/Chart.yaml)
 
-lint: lint-actions-runner lint-deemix lint-deluge lint-filebrowser lint-gha-runner-scale-set lint-gluetun lint-hercules-ci-agent lint-knot lint-mage-server lint-qbittorrent lint-unifi
+lint: lint-actions-runner lint-backstage lint-deemix lint-deluge lint-filebrowser lint-gha-runner-scale-set lint-gluetun lint-hercules-ci-agent lint-knot lint-mage-server lint-qbittorrent lint-unifi
 lint-%: charts/%/Chart.yaml charts/%/Chart.lock .ct.yaml
 	helm lint $(dir $<)
 	ct lint --config .ct.yaml $(dir $<)
@@ -59,14 +55,14 @@ gateway-api: kind
 # gha-runner-scale-set needs the ARC controller and a real GitHub config, and
 # actions-runner is a library chart with nothing to deploy
 install: .ct.yaml gateway-api
-	ct install --config $< --all --excluded-charts actions-runner,gha-runner-scale-set,gluetun,hercules-ci-agent
+	ct install --config $< --all --excluded-charts actions-runner,backstage,gha-runner-scale-set,gluetun,hercules-ci-agent
 
 # charts/gha-runner-scale-set's templates and values.yaml are generated from the pinned
 # upstream chart and the patches beside them. Regenerate after touching either;
 # CI fails when the committed tree and a fresh build disagree.
 chart-gha-runner-scale-set:
 	rm -rf charts/gha-runner-scale-set/templates charts/gha-runner-scale-set/values.yaml
-	nix $(NIX_FLAGS) build .#gha-runner-scale-set --out-link .gha-runner-scale-set-result
+	nix build .#gha-runner-scale-set --out-link .gha-runner-scale-set-result
 	cp -rL .gha-runner-scale-set-result/. charts/gha-runner-scale-set/
 	chmod -R u+w charts/gha-runner-scale-set/templates charts/gha-runner-scale-set/values.yaml
 	rm -f .gha-runner-scale-set-result
@@ -75,20 +71,21 @@ changed: .ct.yaml
 	ct list-changed --config $<
 
 update:
-	nix $(NIX_FLAGS) flake update
+	nix flake update
 
 check:
-	nix $(NIX_FLAGS) flake check
+	nix flake check
 
 build:
-	nix $(NIX_FLAGS) build
+	nix build
 
 format fmt:
-	nix $(NIX_FLAGS) fmt
+	nix fmt
 
 kind: .kube/config
 
 package: .cr-release-packages/actions-runner-$(ACTIONS_RUNNER_VERSION).tgz \
+	.cr-release-packages/backstage-$(BACKSTAGE_VERSION).tgz \
 	.cr-release-packages/deemix-$(DEEMIX_VERSION).tgz \
 	.cr-release-packages/deluge-$(DELUGE_VERSION).tgz \
 	.cr-release-packages/filebrowser-$(FILEBROWSER_VERSION).tgz \
@@ -126,6 +123,7 @@ index.yaml:
 # The chart name can't be derived from the package name, since both may contain
 # hyphens. Each package names its chart explicitly instead.
 .cr-release-packages/actions-runner-$(ACTIONS_RUNNER_VERSION).tgz: CHART := actions-runner
+.cr-release-packages/backstage-$(BACKSTAGE_VERSION).tgz: CHART := backstage
 .cr-release-packages/deemix-$(DEEMIX_VERSION).tgz: CHART := deemix
 .cr-release-packages/deluge-$(DELUGE_VERSION).tgz: CHART := deluge
 .cr-release-packages/filebrowser-$(FILEBROWSER_VERSION).tgz: CHART := filebrowser

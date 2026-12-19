@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/unmango/charts/compare/gha-runner-scale-set-0.1.2...gha-runner-scale-set-0.1.3) (2026-11-28)
+
+
+### Continuous Integration
+
+* gate on Hercules through unmango/ci's nix-ci.yml ([#155](https://github.com/unmango/charts/issues/155)) ([72530d2](https://github.com/unmango/charts/commit/72530d2f60869cb0a4aa45fcc014c6ac5fe98c6b))
+
 ## [0.1.2](https://github.com/unmango/charts/compare/gha-runner-scale-set-0.1.1...gha-runner-scale-set-0.1.2) (2026-11-02)
 
 

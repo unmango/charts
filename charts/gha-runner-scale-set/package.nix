@@ -21,7 +21,7 @@ let
     tag = "gha-runner-scale-set-${upstream.version}";
   };
 
-  patches = lib.filesystem.listFilesRecursive ./patches |> lib.filter (lib.hasSuffix ".patch");
+  patches = lib.filter (lib.hasSuffix ".patch") (lib.filesystem.listFilesRecursive ./patches);
 in
 runCommand "gha-runner-scale-set-chart-${upstream.version}"
   {
