@@ -38,6 +38,27 @@ entries:
   backstage:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-19T00:33:42.936803433Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for the THECLUSTER Backstage developer portal
+    digest: e467b7205712e8c27872d6d0ea201cf008a1ca7f948b273ebe79d2a45f5ba2db
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: backstage
+    sources:
+    - https://github.com/unmango/backstage
+    - https://github.com/unmango/charts/tree/main/charts/backstage
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/backstage-0.1.1/backstage-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-09T04:01:44.211565329Z"
     dependencies:
     - name: common
@@ -942,4 +963,4 @@ entries:
     urls:
     - https://github.com/unmango/charts/releases/download/unifi-0.1.0/unifi-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T04:01:44.211635424Z"
+generated: "2026-12-19T00:33:42.936892149Z"
