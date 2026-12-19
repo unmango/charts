@@ -3,6 +3,23 @@ entries:
   actions-runner:
   - apiVersion: v2
     appVersion: 2.337.0
+    created: "2026-12-19T03:21:26.921308768Z"
+    description: Library chart for running GitHub Actions runners with a Nix store
+    digest: 2141894d3cf2fb5f8f0991130f2dd71085fa4f7b4c17b0575337894e3e8def9c
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: actions-runner
+    sources:
+    - https://github.com/unmango/charts/tree/main/charts/actions-runner
+    - https://github.com/unmango/containers
+    type: library
+    urls:
+    - https://github.com/unmango/charts/releases/download/actions-runner-0.1.2/actions-runner-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 2.337.0
     created: "2026-09-08T17:42:25.912667181Z"
     description: Library chart for running GitHub Actions runners with a Nix store
     digest: dda40a52107d5c7666a4d4a82154bbb7fedd90ee578cda80a8bd3cd78b32b952
@@ -36,6 +53,27 @@ entries:
     - https://github.com/unmango/charts/releases/download/actions-runner-0.1.0/actions-runner-0.1.0.tgz
     version: 0.1.0
   backstage:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-19T03:21:27.147698036Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for the THECLUSTER Backstage developer portal
+    digest: 01df6ecea69af7c67ccf1b18aa8f10ebd542d3d21e1bb35a9b5b6c2ab579269d
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: backstage
+    sources:
+    - https://github.com/unmango/backstage
+    - https://github.com/unmango/charts/tree/main/charts/backstage
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/backstage-0.1.2/backstage-0.1.2.tgz
+    version: 0.1.2
   - apiVersion: v2
     appVersion: 0.1.0
     created: "2026-12-19T00:33:42.936803433Z"
@@ -79,6 +117,31 @@ entries:
     - https://github.com/unmango/charts/releases/download/backstage-0.1.0/backstage-0.1.0.tgz
     version: 0.1.0
   deemix:
+  - apiVersion: v2
+    appVersion: v4.8.0
+    created: "2026-12-19T03:21:27.396238884Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    - condition: oauth2-proxy.enabled
+      name: oauth2-proxy
+      repository: https://oauth2-proxy.github.io/manifests
+      version: 10.7.4
+    description: Helm chart for installing Deemix
+    digest: 0e171f2ea1c980693e9c337afa9971eaa804d84fe8102a41db296ae0ff0acbd5
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: deemix
+    sources:
+    - https://github.com/bambanah/deemix
+    - https://github.com/UnstoppableMango/the-cluster/tree/main/charts/deemix
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/deemix-0.4.4/deemix-0.4.4.tgz
+    version: 0.4.4
   - apiVersion: v2
     appVersion: v4.8.0
     created: "2026-11-28T19:57:22.895022973Z"
@@ -311,6 +374,30 @@ entries:
   deluge:
   - apiVersion: v2
     appVersion: 2.2.0-ls371
+    created: "2026-12-19T03:21:27.634732807Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    - name: gluetun
+      repository: file://../gluetun
+      version: '>= 0.1.0'
+    description: Helm chart for installing Deluge behind a gluetun VPN sidecar
+    digest: b22acb142c3e0e40ba5dfc8fe0911b6cca1d360768483a9afddaf4e4e3901359
+    kubeVersion: '>= 1.29'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: deluge
+    sources:
+    - https://github.com/deluge-torrent/deluge
+    - https://github.com/linuxserver/docker-deluge
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/deluge-0.1.1/deluge-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 2.2.0-ls371
     created: "2026-09-22T22:47:52.537530852Z"
     dependencies:
     - name: common
@@ -334,6 +421,32 @@ entries:
     - https://github.com/unmango/charts/releases/download/deluge-0.1.0/deluge-0.1.0.tgz
     version: 0.1.0
   filebrowser:
+  - apiVersion: v2
+    appVersion: v2.63.23
+    created: "2026-12-19T03:21:27.870745287Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    - condition: oauth2-proxy.enabled
+      name: oauth2-proxy
+      repository: https://oauth2-proxy.github.io/manifests
+      version: 10.7.4
+    description: Helm chart for installing filebrowser
+    digest: a9d37e39f1337cecc15e2a9c7f64737ecf229a8f6e5249df4c52ccf026ef0b7a
+    icon: https://raw.githubusercontent.com/filebrowser/logo/master/icon.png
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: filebrowser
+    sources:
+    - https://github.com/filebrowser/filebrowser
+    - https://github.com/UnstoppableMango/the-cluster/tree/main/charts/filebrowser
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/filebrowser-0.3.4/filebrowser-0.3.4.tgz
+    version: 0.3.4
   - apiVersion: v2
     appVersion: v2.63.23
     created: "2026-11-28T19:57:23.053532154Z"
@@ -576,6 +689,28 @@ entries:
   gha-runner-scale-set:
   - apiVersion: v2
     appVersion: 0.15.1
+    created: "2026-12-19T03:21:28.075207315Z"
+    dependencies:
+    - name: actions-runner
+      repository: file://../actions-runner
+      version: '>= 0.1.0'
+    description: Helm chart for deploying an AutoScalingRunnerSet that builds with
+      Nix
+    digest: 43622a296bc7208d7fb703e49135b153956bb9e0067fb546bb47eaa6cab0fc4b
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: gha-runner-scale-set
+    sources:
+    - https://github.com/actions/actions-runner-controller
+    - https://github.com/unmango/charts/tree/main/charts/gha-runner-scale-set
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/gha-runner-scale-set-0.1.4/gha-runner-scale-set-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 0.15.1
     created: "2026-11-28T19:57:23.259500888Z"
     dependencies:
     - name: actions-runner
@@ -665,6 +800,23 @@ entries:
   gluetun:
   - apiVersion: v2
     appVersion: v3.41.3
+    created: "2026-12-19T03:21:28.311612129Z"
+    description: Library chart for routing a pod's traffic through a gluetun VPN sidecar
+    digest: a6c6c0077515ad6094cb9c18e9b423751a142edb234e1c52ba84fc765dae3d25
+    kubeVersion: '>= 1.29'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: gluetun
+    sources:
+    - https://github.com/qdm12/gluetun
+    - https://github.com/UnstoppableMango/pia-manual-connections
+    type: library
+    urls:
+    - https://github.com/unmango/charts/releases/download/gluetun-0.1.1/gluetun-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: v3.41.3
     created: "2026-09-22T22:47:52.831508302Z"
     description: Library chart for routing a pod's traffic through a gluetun VPN sidecar
     digest: 112d53bb6339a2fe9cc53423ec2c11c01d9d6f7993e602cb04385051ec5bd779
@@ -681,6 +833,27 @@ entries:
     - https://github.com/unmango/charts/releases/download/gluetun-0.1.0/gluetun-0.1.0.tgz
     version: 0.1.0
   hercules-ci-agent:
+  - apiVersion: v2
+    appVersion: 0.10.8
+    created: "2026-12-19T03:21:28.553623098Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for installing the Hercules CI agent
+    digest: eff63b2496f9975058eb543b7eacd20708e5f87db8feb0c19a4650362c955163
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: hercules-ci-agent
+    sources:
+    - https://github.com/hercules-ci/hercules-ci-agent
+    - https://github.com/unmango/containers/tree/main/images/hercules-ci-agent
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/hercules-ci-agent-0.2.4/hercules-ci-agent-0.2.4.tgz
+    version: 0.2.4
   - apiVersion: v2
     appVersion: 0.10.8
     created: "2026-09-14T00:34:36.719341533Z"
@@ -781,6 +954,28 @@ entries:
   knot:
   - apiVersion: v2
     appVersion: 2.0.0-unstable-20260918
+    created: "2026-12-19T03:21:28.762694825Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for installing a Tangled knot, the git server of the Tangled
+      code collaboration platform
+    digest: 82967c4c1c60eed104cffcca54bcb98f06b18fbaf47f0ad6b406710b2be05f01
+    kubeVersion: '>= 1.26'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: knot
+    sources:
+    - https://tangled.org/tangled.org/core
+    - https://github.com/unmango/containers/tree/main/images/knot
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/knot-0.1.1/knot-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 2.0.0-unstable-20260918
     created: "2026-09-25T02:34:15.190688428Z"
     dependencies:
     - name: common
@@ -802,6 +997,27 @@ entries:
     - https://github.com/unmango/charts/releases/download/knot-0.1.0/knot-0.1.0.tgz
     version: 0.1.0
   mage-server:
+  - apiVersion: v2
+    appVersion: v1.4.58V1r1
+    created: "2026-12-19T03:21:28.9831221Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for installing an XMage server
+    digest: b0bddbc8c9c5ede948307c2b751744057745dc7d28ebf8d7d10d93681c484c36
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: mage-server
+    sources:
+    - https://github.com/magefree/mage
+    - https://github.com/UnstoppableMango/xmage-docker
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/mage-server-0.2.2/mage-server-0.2.2.tgz
+    version: 0.2.2
   - apiVersion: v2
     appVersion: v1.4.58V1r1
     created: "2026-09-08T17:42:27.139572985Z"
@@ -860,6 +1076,30 @@ entries:
   qbittorrent:
   - apiVersion: v2
     appVersion: 5.1.4-r2-ls448
+    created: "2026-12-19T03:21:29.243986136Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    - name: gluetun
+      repository: file://../gluetun
+      version: '>= 0.1.0'
+    description: Helm chart for installing qBittorrent behind a gluetun VPN sidecar
+    digest: 717231ff137e49c73a8f6cbd32ca7a9482be618e673eb02997e2a0ea7c152bc6
+    kubeVersion: '>= 1.29'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: qbittorrent
+    sources:
+    - https://github.com/qbittorrent/qBittorrent
+    - https://github.com/linuxserver/docker-qbittorrent
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/qbittorrent-0.1.1/qbittorrent-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 5.1.4-r2-ls448
     created: "2026-09-22T22:47:53.072299987Z"
     dependencies:
     - name: common
@@ -883,6 +1123,26 @@ entries:
     - https://github.com/unmango/charts/releases/download/qbittorrent-0.1.0/qbittorrent-0.1.0.tgz
     version: 0.1.0
   unifi:
+  - apiVersion: v2
+    appVersion: 10.6.106-ls146
+    created: "2026-12-19T03:21:29.497159145Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.41.0
+    description: Helm chart for installing the UniFi Network Application
+    digest: 080299fb3bef0dfe283d3af686f675be0af9533907966697542275441bdf516e
+    kubeVersion: '>= 1.26'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: unifi
+    sources:
+    - https://github.com/linuxserver/docker-unifi-network-application
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/unifi-0.1.4/unifi-0.1.4.tgz
+    version: 0.1.4
   - apiVersion: v2
     appVersion: 10.6.106-ls146
     created: "2026-11-28T19:57:23.463841448Z"
@@ -963,4 +1223,4 @@ entries:
     urls:
     - https://github.com/unmango/charts/releases/download/unifi-0.1.0/unifi-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-19T00:33:42.936892149Z"
+generated: "2026-12-19T03:21:29.497315486Z"
