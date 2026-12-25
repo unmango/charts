@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/unmango/charts/compare/gha-runner-scale-set-0.1.4...gha-runner-scale-set-0.1.5) (2026-12-25)
+
+
+### Continuous Integration
+
+* update the gha-runner-scale-set source hash in the Renovate fixup ([#171](https://github.com/unmango/charts/issues/171)) ([7ece82b](https://github.com/unmango/charts/commit/7ece82bc3d11e26fd7614b102aa4a7929891b10b))
+
 ## [0.1.4](https://github.com/unmango/charts/compare/gha-runner-scale-set-0.1.3...gha-runner-scale-set-0.1.4) (2026-12-19)
 
 
