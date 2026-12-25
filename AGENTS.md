@@ -31,7 +31,7 @@ command make package      # cr package into .cr-release-packages/
 
 Hercules CI builds the flake's checks and packages through `mynix.flakeModules.ci`, and the `required` job in `ci.yml` waits for it through `unmango/ci`'s `nix-ci.yml`, alongside the `lint` and `test` jobs.
 Hercules ignores a flake's `nixConfig` and enables no experimental feature, so flake code must not use `|>`.
-`checks.gha-runner-scale-set` fails when the committed `templates/` and `values.yaml` differ from what the patches generate; the `renovate-fixup` app regenerates them on Renovate branches.
+`checks.gha-runner-scale-set` fails when the committed `templates/` and `values.yaml` differ from what the patches generate; the `renovate-fixup` app updates the source hash and regenerates them on Renovate branches.
 
 `KUBECONFIG` is exported by the Makefile to `.kube/config`, so `kubectl`/`helm` in this directory target the local kind cluster.
 `kubectl` is not in the devshell; `gateway-api` and `install` need it on `PATH` separately.
