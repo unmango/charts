@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/unmango/charts/compare/unifi-0.1.4...unifi-0.1.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#160](https://github.com/unmango/charts/issues/160)) ([ee0c2d5](https://github.com/unmango/charts/commit/ee0c2d5e3f97b3ccf36d17c572d6e676d5b76b4a))
+
 ## [0.1.4](https://github.com/unmango/charts/compare/unifi-0.1.3...unifi-0.1.4) (2026-12-19)
 
 
