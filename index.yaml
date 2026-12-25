@@ -689,6 +689,28 @@ entries:
   gha-runner-scale-set:
   - apiVersion: v2
     appVersion: 0.15.1
+    created: "2026-12-25T03:51:59.647862239Z"
+    dependencies:
+    - name: actions-runner
+      repository: file://../actions-runner
+      version: '>= 0.1.0'
+    description: Helm chart for deploying an AutoScalingRunnerSet that builds with
+      Nix
+    digest: 7cdb2e070dc1d2c3d7a6fff590b7e6902449f10b8d8990ee44a2b9dfa7b0cbd9
+    kubeVersion: '>= 1.25'
+    maintainers:
+    - name: UnstoppableMango
+      url: https://github.com/UnstoppableMango
+    name: gha-runner-scale-set
+    sources:
+    - https://github.com/actions/actions-runner-controller
+    - https://github.com/unmango/charts/tree/main/charts/gha-runner-scale-set
+    type: application
+    urls:
+    - https://github.com/unmango/charts/releases/download/gha-runner-scale-set-0.1.5/gha-runner-scale-set-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
+    appVersion: 0.15.1
     created: "2026-12-19T03:21:28.075207315Z"
     dependencies:
     - name: actions-runner
@@ -1223,4 +1245,4 @@ entries:
     urls:
     - https://github.com/unmango/charts/releases/download/unifi-0.1.0/unifi-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-19T03:21:29.497315486Z"
+generated: "2026-12-25T03:51:59.647925034Z"
