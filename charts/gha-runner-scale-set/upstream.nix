@@ -9,7 +9,7 @@
   repo = "actions-runner-controller";
   # renovate: datasource=github-releases depName=actions/actions-runner-controller extractVersion=^gha-runner-scale-set-(?<version>.*)$
   version = "0.15.1";
-  hash = "sha256-KAbZWKjJ9vJDeKy1IXU80aZa7+IecVpfo5ZqFGfamgc=";
+  hash = "sha256-kkwWr/LpD9ggMGye+aeBgHUWWM9aV2os3fYAVgG/J2Y=";
   # Path to the chart inside the repository.
   chartPath = "charts/gha-runner-scale-set";
 }
