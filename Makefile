@@ -5,7 +5,7 @@ export KUBECONFIG := ${CURDIR}/.kube/config
 .PHONY: lint lint-actions-runner lint-gluetun lint-hercules-ci-agent test install changed update check build format fmt kind package push gateway-api chart-gha-runner-scale-set
 
 # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
-GATEWAY_API_VERSION := 1.7.0
+GATEWAY_API_VERSION := 1.7.1
 
 # OCI destination for `make push`. Charts land at $(REGISTRY)/<chart>:<version>.
 REGISTRY ?= ghcr.io/unmango/charts
