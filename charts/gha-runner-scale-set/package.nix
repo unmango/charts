@@ -25,12 +25,11 @@ let
 in
 runCommand "gha-runner-scale-set-chart-${upstream.version}"
   {
-    inherit patches;
-    inherit (upstream) chartPath;
-    src = "${src}/${upstream.chartPath}";
+    inherit patches src;
+    inherit (upstream) chartPath version;
   }
   ''
-    cp -r "$src" chart
+    cp -r "$src/$chartPath" chart
     chmod -R u+w chart
 
     for patch in $patches; do

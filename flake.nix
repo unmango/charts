@@ -71,8 +71,15 @@
           '';
 
           ci.fixup = {
-            steps = [ "make chart-gha-runner-scale-set" ];
-            runtimeInputs = [ pkgs.gnumake ];
+            steps = [
+              # Renovate bumps the upstream version but cannot compute its source hash.
+              "nix-update --flake gha-runner-scale-set --version=skip --override-filename charts/gha-runner-scale-set/upstream.nix"
+              "make chart-gha-runner-scale-set"
+            ];
+            runtimeInputs = with pkgs; [
+              gnumake
+              nix-update
+            ];
           };
 
           devShells.default = pkgs.mkShellNoCC {
