@@ -4,11 +4,11 @@
   "charts/deemix": "0.4.4",
   "charts/deluge": "0.1.1",
   "charts/filebrowser": "0.3.4",
-  "charts/gha-runner-scale-set": "0.1.5",
+  "charts/gha-runner-scale-set": "0.1.6",
   "charts/gluetun": "0.1.1",
   "charts/hercules-ci-agent": "0.2.4",
   "charts/knot": "0.1.1",
   "charts/mage-server": "0.2.2",
   "charts/qbittorrent": "0.1.1",
-  "charts/unifi": "0.1.4"
+  "charts/unifi": "0.1.5"
 }
